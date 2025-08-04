@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal de Trading - Roland</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f1b31, #1d2c4d);
+            color: #e0e7ff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 1px solid #2a3a6e;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: #a0b3ff;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #2a3a6e;
+        }
+        
+        .tab {
+            padding: 15px 30px;
+            background: rgba(42, 58, 110, 0.5);
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 5px;
+        }
+        
+        .tab.active {
+            background: rgba(93, 122, 255, 0.8);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        .tab:hover:not(.active) {
+            background: rgba(42, 58, 110, 0.8);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-section {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+        
+        .form-section h2 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            color: #3498db;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            flex: 1 1 200px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #3498db;
+        }
+        
+        .form-group select, 
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            border: 1px solid #3498db;
+        }
+        
+        .form-group select:focus, 
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e74c3c;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .form-group input[type="file"] {
+            padding: 10px;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .image-upload-container {
+            margin-top: 10px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .image-preview {
+            width: 80px;
+            height: 50px;
+            border-radius: 5px;
+            object-fit: cover;
+            border: 1px solid #3498db;
+            display: none;
+        }
+        
+        .image-preview.visible {
+            display: block;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-gain {
+            background: linear-gradient(45deg, #00b09b, #96c93d);
+            color: white;
+        }
+        
+        .btn-perte {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group label {
+            color: #5d7aff;
+            font-weight: 600;
+        }
+        
+        .filter-group select, 
+        .filter-group input {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            border: 1px solid #3a4ca8;
+            min-width: 150px;
+        }
+        
+        .table-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 1px solid #2a3a6e;
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        
+        .table-container h2 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #5d7aff;
+            color: #5d7aff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1400px;
+        }
+        
+        .history-table th {
+            background: rgba(93, 122, 255, 0.3);
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #b8c6ff;
+            border-bottom: 2px solid #3a4ca8;
+            position: sticky;
+            top: 0;
+        }
+        
+        .history-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(90, 105, 180, 0.3);
+            color: #d0d9ff;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .history-table tr:hover {
+            background: rgba(93, 122, 255, 0.1);
+        }
+        
+        .history-table .positive {
+            color: #4cff9d;
+            font-weight: bold;
+        }
+        
+        .history-table .negative {
+            color: #ff6b8b;
+            font-weight: bold;
+        }
+        
+        .chart-img {
+            width: 80px;
+            height: 50px;
+            border-radius: 5px;
+            object-fit: cover;
+            border: 1px solid #3a4ca8;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .chart-img:hover {
+            transform: scale(1.8);
+            z-index: 100;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .position-buy {
+            background: rgba(76, 255, 157, 0.15);
+            color: #4cff9d;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .position-sell {
+            background: rgba(255, 107, 139, 0.15);
+            color: #ff6b8b;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .trend-up {
+            color: #4cff9d;
+        }
+        
+        .trend-down {
+            color: #ff6b8b;
+        }
+        
+        .reason-tag {
+            background: rgba(147, 112, 219, 0.2);
+            color: #d8b4ff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+        
+        .btn-delete {
+            background: rgba(231, 76, 60, 0.2);
+            color: #ff6b8b;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-delete:hover {
+            background: rgba(231, 76, 60, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .history-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .history-stat-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #3a4ca8;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .history-stat-card h3 {
+            color: #b8c6ff;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .history-stat-card p {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .history-stat-card.gain {
+            border-color: #00c6a8;
+        }
+        
+        .history-stat-card.gain h3 {
+            color: #00c6a8;
+        }
+        
+        .history-stat-card.gain p {
+            color: #4cff9d;
+        }
+        
+        .history-stat-card.perte {
+            border-color: #ff4d7c;
+        }
+        
+        .history-stat-card.perte h3 {
+            color: #ff4d7c;
+        }
+        
+        .history-stat-card.perte p {
+            color: #ff6b8b;
+        }
+        
+        .history-stat-card.trades {
+            border-color: #9d7aff;
+        }
+        
+        .history-stat-card.trades h3 {
+            color: #9d7aff;
+        }
+        
+        .history-stat-card.trades p {
+            color: #d8b4ff;
+        }
+        
+        .history-stat-card.avg {
+            border-color: #5d7aff;
+        }
+        
+        .history-stat-card.avg h3 {
+            color: #5d7aff;
+        }
+        
+        .history-stat-card.avg p {
+            color: #a0b3ff;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            color: #7a8fcc;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: rgba(0, 180, 155, 0.9);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(120%);
+            transition: transform 0.5s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.error {
+            background: rgba(255, 65, 108, 0.9);
+        }
+        
+        .delete-confirm-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .delete-confirm-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .delete-confirm-content {
+            background: rgba(30, 40, 80, 0.95);
+            border-radius: 10px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .delete-confirm-modal.active .delete-confirm-content {
+            transform: translateY(0);
+        }
+        
+        .delete-confirm-content h3 {
+            color: #ff6b8b;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .delete-confirm-content p {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .delete-confirm-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        
+        .confirm-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .confirm-delete {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+        }
+        
+        .confirm-cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e7ff;
+            border: 1px solid #3a4ca8;
+        }
+        
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .fade-out {
+            animation: fadeOut 0.5s forwards;
+        }
+        
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                height: 0;
+                padding: 0;
+                margin: 0;
+                border: none;
+            }
+        }
+        
+        .chart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .chart-modal-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .chart-modal-img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .close-chart-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .close-chart-modal:hover {
+            opacity: 1;
+        }
+        
+        @media (max-width: 1200px) {
+            .history-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                width: 100%;
+            }
+            
+            .history-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                min-width: 150px;
+                text-align: center;
+                justify-content: center;
+            }
+            
+            .history-table {
+                min-width: 100%;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-line"></i> Journal de Trading - Roland</h1>
+            <p>Suivi et analyse de vos opérations de trading</p>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="new-trade">
+                <i class="fas fa-plus-circle"></i> Nouvelle Opération
+            </div>
+            <div class="tab" data-tab="history">
+                <i class="fas fa-history"></i> Historique Complet
+            </div>
+        </div>
+        
+        <!-- Section Nouvelle Opération -->
+        <div id="new-trade" class="tab-content active">
+            <section class="form-section">
+                <h2><i class="fas fa-edit"></i> Nouvelle Opération</h2>
+                
+                <form id="trade-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="market">Nom du Marché</label>
+                            <input type="text" id="market" placeholder="Ex: EUR/USD, CAC40..." required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="month">Mois</label>
+                            <select id="month" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="janvier">Janvier</option>
+                                <option value="fevrier">Février</option>
+                                <option value="mars">Mars</option>
+                                <option value="avril">Avril</option>
+                                <option value="mai">Mai</option>
+                                <option value="juin">Juin</option>
+                                <option value="juillet">Juillet</option>
+                                <option value="aout">Août</option>
+                                <option value="septembre">Septembre</option>
+                                <option value="octobre">Octobre</option>
+                                <option value="novembre">Novembre</option>
+                                <option value="decembre">Décembre</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="day">Jour</label>
+                            <select id="day" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="lundi">Lundi</option>
+                                <option value="mardi">Mardi</option>
+                                <option value="mercredi">Mercredi</option>
+                                <option value="jeudi">Jeudi</option>
+                                <option value="vendredi">Vendredi</option>
+                                <option value="Samedi">Samedi</option>
+                                <option value="Dimanche">Dimanche</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="time">Heure</label>
+                            <select id="time" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="4h">4H</option>
+                                <option value="6h">6H</option>
+                                <option value="8h">8H</option>
+                                <option value="12h">12H</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="position">Prise de Position</label>
+                            <select id="position" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="buy">Buy</option>
+                                <option value="sell">Sell</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="trend">Tendance de Fond</label>
+                            <select id="trend" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="haussière">Haussière</option>
+                                <option value="baissière">Baissière</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reason">Raison du Trade</label>
+                            <select id="reason" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="stop-loss">Stop loss</option>
+                                <option value="anticipation">Anticipation</option>
+                                <option value="t/p">T/P</option>
+                                <option value="retournement">Retournement de tendance</option>
+                                <option value="t/p">Erreur du money management</option>
+                                
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="chart">Figure Chartiste</label>
+                            <select id="chart" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="cassure-figure">Cassure d'une figure</option>
+                                <option value="cassure-range">Cassure d'une range</option>
+                                <option value="cassure-top-haussiere">Cassure d'une top de Tendance aussière</option>
+                                <option value="cassure-top-baissiere">Cassure d'une top de Tendance baissière</option>
+                                <option value="avalement-haussiere">Avalement aussière</option>
+                                <option value="avalement-baissiere">Avalement baissière</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gain">Montant Gagné/Perdu (USD)</label>
+                            <input type="number" id="gain" placeholder="Ex: 250.50 ou -120.75" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="entry-date">Date d'Entrée ⏰</label>
+                            <input type="date" id="entry-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="entry-price">Prix d'Entrée 🔴</label>
+                            <input type="number" step="0.01" id="entry-price" placeholder="Ex: 1.2345" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="exit-date">Date de Sortie ⏰</label>
+                            <input type="date" id="exit-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="exit-price">Prix de Sortie 🟢</label>
+                            <input type="number" step="0.01" id="exit-price" placeholder="Ex: 1.2456" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="image">Importer une Image</label>
+                        <input type="file" id="image" accept="image/*">
+                        <div class="image-upload-container">
+                            <img id="image-preview" class="image-preview" alt="Aperçu de l'image">
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" class="btn btn-gain" id="save-gain">
+                            <i class="fas fa-plus-circle"></i> Enregistrer Gain
+                        </button>
+                        <button type="button" class="btn btn-perte" id="save-perte">
+                            <i class="fas fa-minus-circle"></i> Enregistrer Perte
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+        
+        <!-- Section Historique Complet -->
+        <div id="history" class="tab-content">
+            <div class="controls">
+                <div class="filter-group">
+                    <label for="month-filter"><i class="far fa-calendar"></i> Mois :</label>
+                    <select id="month-filter">
+                        <option value="all">Tous les mois</option>
+                        <option value="janvier">Janvier</option>
+                        <option value="fevrier">Février</option>
+                        <option value="mars">Mars</option>
+                        <option value="avril">Avril</option>
+                        <option value="mai">Mai</option>
+                        <option value="juin">Juin</option>
+                        <option value="juillet">Juillet</option>
+                        <option value="aout">Août</option>
+                        <option value="septembre">Septembre</option>
+                        <option value="octobre">Octobre</option>
+                        <option value="novembre">Novembre</option>
+                        <option value="decembre">Décembre</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="market-filter"><i class="fas fa-globe"></i> Marché :</label>
+                    <select id="market-filter">
+                        <option value="all">Tous les marchés</option>
+                        <option value="eur/usd">EUR/USD</option>
+                        <option value="gold">Gold</option>
+                        <option value="btc">BTC/USD</option>
+                        <option value="sp500">S&P 500</option>
+                        <option value="nasdaq">Nasdaq</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="position-filter"><i class="fas fa-exchange-alt"></i> Position :</label>
+                    <select id="position-filter">
+                        <option value="all">Toutes positions</option>
+                        <option value="buy">Buy</option>
+                        <option value="sell">Sell</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="result-filter"><i class="fas fa-coins"></i> Résultat :</label>
+                    <select id="result-filter">
+                        <option value="all">Tous résultats</option>
+                        <option value="gain">Gain</option>
+                        <option value="perte">Perte</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <h2><i class="fas fa-table"></i> Historique des Trades</h2>
+                
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>🗓️ Mois</th>
+                            <th> Marché</th>                         
+                            <th>🟪 Jour</th>
+                            <th>⏰ Date Entrée</th>
+                            <th>🔴 Prix Entrée</th>
+                            <th>Nb Jours</th>
+                            <th>⏰ Date Sortie</th>
+                            <th>🟢 Prix Sortie</th>
+                            <th>Heure</th>
+                            <th>Tendance</th>
+                            <th>Position</th>
+                            <th>Raison</th>
+                            <th>Gain USD</th>
+                            <th> Statut</th>
+                            <th> Photo</th>
+                            <th>Figure Chartiste</th>
+                            <th>Actions (modifier / supprimer)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trade-history-body">
+                        <!-- Les trades seront chargés dynamiquement ici -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="history-stats">
+                <div class="history-stat-card trades">
+                    <h3><i class="fas fa-exchange-alt"></i> Trades Totaux</h3>
+                    <p id="total-trades">0</p>
+                </div>
+                <div class="history-stat-card gain">
+                    <h3><i class="fas fa-chart-line"></i> Gains Totaux</h3>
+                    <p id="history-gains">$0.00</p>
+                </div>
+                <div class="history-stat-card perte">
+                    <h3><i class="fas fa-chart-bar"></i> Pertes Totales</h3>
+                    <p id="history-losses">$0.00</p>
+                </div>
+                <div class="history-stat-card avg">
+                    <h3><i class="fas fa-calculator"></i> Gain Moyen</h3>
+                    <p id="average-gain">$0.00</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Journal de Trading Roland - © 2023 | Suivez vos opérations et améliorez votre stratégie</p>
+        </footer>
+    </div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-message">Trade enregistré avec succès!</span>
+    </div>
+    
+    <!-- Confirmation de suppression -->
+    <div class="delete-confirm-modal" id="delete-confirm-modal">
+        <div class="delete-confirm-content">
+            <h3><i class="fas fa-exclamation-triangle"></i> Confirmer la suppression</h3>
+            <p>Êtes-vous sûr de vouloir supprimer ce trade? Cette action est irréversible et supprimera définitivement l'enregistrement.</p>
+            <div class="delete-confirm-buttons">
+                <button class="confirm-btn confirm-cancel" id="confirm-cancel">Annuler</button>
+                <button class="confirm-btn confirm-delete" id="confirm-delete">Supprimer</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal pour l'agrandissement des images -->
+    <div class="chart-modal" id="chart-modal">
+        <span class="close-chart-modal" id="close-chart-modal">&times;</span>
+        <div class="chart-modal-content">
+            <img id="chart-modal-img" class="chart-modal-img" alt="Figure chartiste agrandie">
+        </div>
+    </div>
+    
+    <script>
+        // Fonction pour afficher les notifications
+        function showNotification(message, isError = false) {
+            const notification = document.getElementById('notification');
+            const messageElement = document.getElementById('notification-message');
+            
+            messageElement.textContent = message;
+            notification.classList.remove('error');
+            
+            if (isError) {
+                notification.classList.add('error');
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Navigation par onglets
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+                
+                // Si on clique sur l'historique, recharger les données
+                if (tabId === 'history') {
+                    loadTrades();
+                }
+            });
+        });
+        
+        // Gestion de l'aperçu d'image
+        document.getElementById('image').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('image-preview');
+                    preview.src = e.target.result;
+                    preview.classList.add('visible');
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Date automatique pour aujourd'hui
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('entry-date').value = today;
+        document.getElementById('exit-date').value = today;
+        
+        // Fonctionnalité de stockage local
+        const TRADES_KEY = 'trading_journal_trades';
+        
+        // Obtenir les trades du localStorage
+        function getTrades() {
+            const tradesJSON = localStorage.getItem(TRADES_KEY);
+            return tradesJSON ? JSON.parse(tradesJSON) : [];
+        }
+        
+        // Sauvegarder un nouveau trade
+        function saveTrade(trade) {
+            const trades = getTrades();
+            trades.push(trade);
+            localStorage.setItem(TRADES_KEY, JSON.stringify(trades));
+            showNotification("Trade enregistré avec succès!");
+            return trades;
+        }
+        
+        // Supprimer un trade
+        function deleteTrade(tradeId) {
+            let trades = getTrades();
+            trades = trades.filter(trade => trade.id !== tradeId);
+            localStorage.setItem(TRADES_KEY, JSON.stringify(trades));
+            showNotification("Trade supprimé avec succès!");
+            return trades;
+        }
+        
+        // Calculer le nombre de jours entre deux dates
+        function calculateDays(startDate, endDate) {
+            const start = new Date(startDate);
+            const end = new Date(endDate);
+            const diffTime = Math.abs(end - start);
+            return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        }
+        
+        // Formater la date pour l'affichage
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('fr-FR');
+        }
+        
+        // Fonction pour enregistrer un trade
+        function saveTradeHandler(isGain) {
+            const market = document.getElementById('market').value;
+            const month = document.getElementById('month').value;
+            const day = document.getElementById('day').value;
+            const time = document.getElementById('time').value;
+            const position = document.getElementById('position').value;
+            const trend = document.getElementById('trend').value;
+            const reason = document.getElementById('reason').value;
+            const chart = document.getElementById('chart').value;
+            let gain = parseFloat(document.getElementById('gain').value) || 0;
+            const entryDate = document.getElementById('entry-date').value;
+            const entryPrice = parseFloat(document.getElementById('entry-price').value);
+            const exitDate = document.getElementById('exit-date').value;
+            const exitPrice = parseFloat(document.getElementById('exit-price').value);
+            const imagePreview = document.getElementById('image-preview');
+            
+            // Validation simple
+            if (!market || !month || !day || !time || !position || !trend || !reason || 
+                !chart || isNaN(gain) || !entryDate || isNaN(entryPrice) || 
+                !exitDate || isNaN(exitPrice)) {
+                showNotification("Veuillez remplir tous les champs obligatoires", true);
+                return;
+            }
+            
+            // Forcer le signe du gain en fonction du bouton cliqué
+            if (isGain) {
+                gain = Math.abs(gain);
+            } else {
+                gain = -Math.abs(gain);
+            }
+            
+            // Créer l'objet trade
+            const trade = {
+                id: Date.now(),
+                market,
+                month,
+                day,
+                time,
+                position,
+                trend,
+                reason,
+                chart,
+                gain,
+                entryDate,
+                entryPrice,
+                exitDate,
+                exitPrice,
+                image: imagePreview.src || ''
+            };
+            
+            // Sauvegarder le trade
+            saveTrade(trade);
+            
+            // Réinitialiser le formulaire
+            document.getElementById('trade-form').reset();
+            imagePreview.classList.remove('visible');
+            
+            // Mettre à jour les statistiques
+            updateStats();
+            
+            // Basculer sur l'onglet historique
+            document.querySelector('.tab[data-tab="history"]').click();
+        }
+        
+        // Écouteurs pour les boutons Gain et Perte
+        document.getElementById('save-gain').addEventListener('click', () => saveTradeHandler(true));
+        document.getElementById('save-perte').addEventListener('click', () => saveTradeHandler(false));
+        
+        // Charger les trades dans l'historique
+        function loadTrades() {
+            const trades = getTrades();
+            const tbody = document.getElementById('trade-history-body');
+            tbody.innerHTML = '';
+            
+            // Mettre à jour le compteur de trades
+            document.getElementById('total-trades').textContent = trades.length;
+            
+            if (trades.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="14" style="text-align: center; padding: 20px;">Aucun trade enregistré</td></tr>';
+                return;
+            }
+            
+            // Ajouter chaque trade au tableau
+            trades.forEach(trade => {
+                const days = calculateDays(trade.entryDate, trade.exitDate);
+                const row = document.createElement('tr');
+                row.dataset.id = trade.id;
+                
+                row.innerHTML = `
+                    <td>${trade.month.charAt(0).toUpperCase() + trade.month.slice(1)}</td>
+                    <td>${trade.day.charAt(0).toUpperCase() + trade.day.slice(1)}</td>
+                    <td>${formatDate(trade.entryDate)}</td>
+                    <td>${trade.entryPrice.toFixed(4)}</td>
+                    <td>${days}</td>
+                    <td>${formatDate(trade.exitDate)}</td>
+                    <td>${trade.exitPrice.toFixed(4)}</td>
+                    <td>${trade.time}</td>
+                    <td class="${trade.trend === 'haussière' ? 'trend-up' : 'trend-down'}">${trade.trend}</td>
+                    <td><span class="position-${trade.position}">${trade.position === 'buy' ? 'Buy' : 'Sell'}</span></td>
+                    <td><span class="reason-tag">${trade.reason}</span></td>
+                    <td class="${trade.gain >= 0 ? 'positive' : 'negative'}">${trade.gain >= 0 ? '+' : ''}${trade.gain.toFixed(2)}</td>
+                    <td>
+                        ${trade.image ? 
+                            `<img src="${trade.image}" alt="Figure chartiste" class="chart-img" data-full="${trade.image}">` : 
+                            'Aucune image'
+                        }
+                    </td>
+                    <td>
+                        <button class="btn-delete" data-id="${trade.id}">
+                            <i class="fas fa-trash"></i> Supprimer
+                        </button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+            
+            // Ajouter les écouteurs d'événements pour les boutons de suppression
+            document.querySelectorAll('.btn-delete').forEach(button => {
+                button.addEventListener('click', function() {
+                    const tradeId = parseInt(this.dataset.id);
+                    openDeleteConfirm(tradeId);
+                });
+            });
+            
+            // Ajouter les écouteurs pour les images
+            document.querySelectorAll('.chart-img').forEach(img => {
+                img.addEventListener('click', function() {
+                    const fullSizeSrc = this.dataset.full;
+                    if (fullSizeSrc) {
+                        const modalImg = document.getElementById('chart-modal-img');
+                        modalImg.src = fullSizeSrc;
+                        document.getElementById('chart-modal').style.display = 'flex';
+                    }
+                });
+            });
+            
+            // Mettre à jour les filtres
+            filterTable();
+            
+            // Mettre à jour les statistiques
+            updateStats();
+        }
+        
+        // Ouvrir la confirmation de suppression
+        function openDeleteConfirm(tradeId) {
+            const modal = document.getElementById('delete-confirm-modal');
+            modal.dataset.tradeId = tradeId;
+            modal.classList.add('active');
+        }
+        
+        // Fermer la confirmation de suppression
+        function closeDeleteConfirm() {
+            const modal = document.getElementById('delete-confirm-modal');
+            modal.classList.remove('active');
+        }
+        
+        // Confirmer la suppression
+        document.getElementById('confirm-delete').addEventListener('click', function() {
+            const modal = document.getElementById('delete-confirm-modal');
+            const tradeId = parseInt(modal.dataset.tradeId);
+            
+            // Trouver la ligne correspondante
+            const row = document.querySelector(`tr[data-id="${tradeId}"]`);
+            
+            if (row) {
+                // Animation de suppression
+                row.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    // Supprimer le trade du stockage
+                    deleteTrade(tradeId);
+                    
+                    // Recharger les trades
+                    loadTrades();
+                    
+                    // Fermer la modal
+                    closeDeleteConfirm();
+                }, 500);
+            }
+        });
+        
+        // Annuler la suppression
+        document.getElementById('confirm-cancel').addEventListener('click', closeDeleteConfirm);
+        
+        // Fermer la modal d'image
+        document.getElementById('close-chart-modal').addEventListener('click', function() {
+            document.getElementById('chart-modal').style.display = 'none';
+        });
+        
+        // Fermer la modal en cliquant à l'extérieur de l'image
+        document.getElementById('chart-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+        
+        // Mettre à jour les statistiques
+        function updateStats() {
+            const trades = getTrades();
+            
+            // Calculer les totaux
+            const gains = trades.filter(t => t.gain > 0).reduce((sum, t) => sum + t.gain, 0);
+            const losses = trades.filter(t => t.gain < 0).reduce((sum, t) => sum + Math.abs(t.gain), 0);
+            const netResult = gains - losses;
+            const averageGain = trades.length ? (netResult / trades.length) : 0;
+            
+            // Mettre à jour les éléments du DOM
+            document.getElementById('history-gains').textContent = `$${gains.toFixed(2)}`;
+            document.getElementById('history-losses').textContent = `$${losses.toFixed(2)}`;
+            document.getElementById('average-gain').textContent = `$${averageGain.toFixed(2)}`;
+        }
+        
+        // Filtrage du tableau historique
+        const monthFilter = document.getElementById('month-filter');
+        const marketFilter = document.getElementById('market-filter');
+        const positionFilter = document.getElementById('position-filter');
+        const resultFilter = document.getElementById('result-filter');
+        
+        function filterTable() {
+            const monthValue = monthFilter.value;
+            const marketValue = marketFilter.value;
+            const positionValue = positionFilter.value;
+            const resultValue = resultFilter.value;
+            const tableRows = document.querySelectorAll('.history-table tbody tr');
+            
+            tableRows.forEach(row => {
+                // Sauter les lignes vides
+                if (row.cells.length < 2) return;
+                
+                const month = row.cells[0].textContent.toLowerCase();
+                const market = row.cells[0].textContent.toLowerCase(); // Pour simplifier
+                const position = row.cells[9].textContent.toLowerCase();
+                const result = row.cells[11].className.includes('positive') ? 'gain' : 'perte';
+                
+                const monthMatch = monthValue === 'all' || month === monthValue;
+                const marketMatch = marketValue === 'all' || market.includes(marketValue);
+                const positionMatch = positionValue === 'all' || position.includes(positionValue);
+                const resultMatch = resultValue === 'all' || result === resultValue;
+                
+                if (monthMatch && marketMatch && positionMatch && resultMatch) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        monthFilter.addEventListener('change', filterTable);
+        marketFilter.addEventListener('change', filterTable);
+        positionFilter.addEventListener('change', filterTable);
+        resultFilter.addEventListener('change', filterTable);
+        
+        // Initialiser l'application avec des données par défaut
+        function initApp() {
+            // Vérifier s'il y a déjà des données
+            if (getTrades().length === 0) {
+                // Ajouter des exemples de données
+                const sampleTrades = [
+                    {
+                        id: 1,
+                        market: "EUR/USD",
+                        month: "janvier",
+                        day: "lundi",
+                        time: "8H",
+                        position: "buy",
+                        trend: "haussière",
+                        reason: "Anticipation",
+                        chart: "cassure-figure",
+                        gain: 250.50,
+                        entryDate: "2023-01-15",
+                        entryPrice: 1.2345,
+                        exitDate: "2023-01-18",
+                        exitPrice: 1.2456,
+                        image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=200"
+                    },
+                    {
+                        id: 2,
+                        market: "Gold",
+                        month: "janvier",
+                        day: "mercredi",
+                        time: "12H",
+                        position: "sell",
+                        trend: "baissière",
+                        reason: "Stop loss",
+                        chart: "cassure-range",
+                        gain: -180.75,
+                        entryDate: "2023-01-18",
+                        entryPrice: 1890.50,
+                        exitDate: "2023-01-20",
+                        exitPrice: 1875.25,
+                        image: "https://images.unsplash.com/photo-1605792657660-596af9009e82?w=200"
+                    },
+                    {
+                        id: 3,
+                        market: "BTC/USD",
+                        month: "fevrier",
+                        day: "jeudi",
+                        time: "6H",
+                        position: "sell",
+                        trend: "baissière",
+                        reason: "Retournement",
+                        chart: "avalement-baissiere",
+                        gain: 470.30,
+                        entryDate: "2023-02-02",
+                        entryPrice: 23050,
+                        exitDate: "2023-02-07",
+                        exitPrice: 22580,
+                        image: "https://images.unsplash.com/photo-1620428268482-cf1851a36764?w=200"
+                    }
+                ];
+                
+                localStorage.setItem(TRADES_KEY, JSON.stringify(sampleTrades));
+            }
+            
+            // Charger les trades au démarrage
+            loadTrades();
+        }
+        
+        // Démarrer l'application
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
